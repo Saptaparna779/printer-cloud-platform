@@ -1,0 +1,12 @@
+{
+  "name": "verification-service",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "start": "node src/index.mjs"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
