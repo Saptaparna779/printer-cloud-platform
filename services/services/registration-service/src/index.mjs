@@ -43,6 +43,6 @@ app.post('/api/v1/printers/register', async (req, res) => {
     return res.status(500).json({ error: 'Internal Server Error', details: error.message });
   }
 });
-
+//that will not be affecting the code
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => console.log(`Registration Service running on port ${PORT}`));
