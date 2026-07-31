@@ -1,0 +1,25 @@
+name: Assign Copilot on Ready for QA
+
+on:
+  repository_dispatch:
+    types: [jira-ready-for-qa]
+
+jobs:
+  invoke-copilot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find the linked PR and mention Copilot
+        env:
+          GH_TOKEN: ${{ secrets.QA_COMMENT_TOKEN }}
+          TICKET_KEY: ${{ github.event.client_payload.ticket_key }}
+        run: |
+          echo "Looking for a PR linked to $TICKET_KEY"
+          PR_NUMBER=$(gh pr list --search "$TICKET_KEY in:title" --json number --jq '.[0].number')
+
+          if [ -z "$PR_NUMBER" ]; then
+            echo "No matching PR found for $TICKET_KEY. Nothing to validate."
+            exit 0
+          fi
+
+          echo "Found PR #$PR_NUMBER — posting comment to invoke Copilot"
+          gh pr comment "$PR_NUMBER" --body "@copilot use the qa-orchestrator agent defined in .github/agents/qa-orchestrator.agent.md to validate this fix for ticket $TICKET_KEY"
