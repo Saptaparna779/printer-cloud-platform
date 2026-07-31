@@ -46,3 +46,4 @@ app.post('/api/v1/printers/register', async (req, res) => {
 
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => console.log(`Registration Service running on port ${PORT}`));
+//HP is awesome .
