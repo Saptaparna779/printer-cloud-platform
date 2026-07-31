@@ -1,0 +1,16 @@
+name: Assign Copilot on PR Opened
+
+on:
+  pull_request:
+    types: [opened]
+
+jobs:
+  invoke-copilot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mention Copilot on the new PR
+        env:
+          GH_TOKEN: ${{ secrets.QA_COMMENT_TOKEN }}
+        run: |
+          echo "PR #${{ github.event.pull_request.number }} opened — invoking qa-orchestrator"
+          gh pr comment ${{ github.event.pull_request.number }} -R ${{ github.repository }} --body "@copilot use the qa-orchestrator agent defined in .github/agents/qa-orchestrator.agent.md to validate this fix"
