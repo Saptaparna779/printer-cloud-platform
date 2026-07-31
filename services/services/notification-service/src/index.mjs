@@ -22,6 +22,8 @@ await redisClient.subscribe('PRINTER_EVENTS', (message) => {
   }
 });
 
+//Testing again please work
+
 function sendPopupNotification(printerId, text) {
   console.log(`📢 POPUP ALERT [Device: ${printerId.toUpperCase()}]: ${text}`);
 }
