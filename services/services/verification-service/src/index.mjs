@@ -16,6 +16,8 @@ app.post('/api/v1/printers/verify', (req, res) => {
 
   if (isPinValid) {
     ownershipDB.set(printerId, { userId, verifiedAt: new Date().toISOString() });
+
+    //For demo
     
     return res.status(200).json({
       status: 'VERIFIED',
